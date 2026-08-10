@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(npx vitest run src/domain/schedule.test.ts)",
+      "PowerShell(npx vitest run src/domain/adherence.test.ts)",
+      "PowerShell(npx vitest run src/domain/mutations.test.ts)",
+      "PowerShell(npx vitest run src/domain/backup.test.ts)",
+      "PowerShell(npx vitest run src/domain/formatting.test.ts)",
+      "PowerShell(npx vitest run)",
+      "PowerShell(npx vite preview --port 4173)",
+      "PowerShell(node scripts/screenshot.mjs \"C:\\\\Users\\\\takan\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\c--Users-takan-Desktop------------\\\\eb3e9786-e8ca-4a40-9322-eec307ffa17e\\\\scratchpad\\\\shots\")",
+      "PowerShell(npx vite build 2>&1)",
+      "PowerShell(node scripts/screenshot.mjs \"C:\\\\Users\\\\takan\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\c--Users-takan-Desktop------------\\\\eb3e9786-e8ca-4a40-9322-eec307ffa17e\\\\scratchpad\\\\shots2\")"
+    ]
+  }
+}
