@@ -34,12 +34,18 @@ jobs:
         run: npm test
 
       - name: ビルド
-        run: npm run build
-        env:
-          # プロジェクトページは /<リポジトリ名>/ 配下に置かれる
-          BASE_PATH: /${{ github.event.repository.name }}/
+        # プロジェクトページは /<リポジトリ名>/ 配下に置かれる。
+        # GITHUB_REPOSITORY は "owner/repo" 形式で、どのイベントでも必ず入っている。
+        run: |
+          export BASE_PATH="/${GITHUB_REPOSITORY#*/}/"
+          echo "base = $BASE_PATH"
+          npm run build
 
       - uses: actions/configure-pages@v5
+        with:
+          # リポジトリ側で Pages を有効にしていなくても、ここで有効化を試みる
+          enablement: true
+
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
