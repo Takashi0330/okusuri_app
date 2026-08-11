@@ -1,8 +1,10 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { adherenceRate, doseStatesOn, summarizeDay } from '../domain/adherence'
 import { formatDayLabel, formatMonthLabel, WEEKDAY_LABELS } from '../domain/formatting'
 import { addDays, monthGrid, shiftMonth, toMonthKey } from '../domain/logicalDay'
+import { computeProgress } from '../domain/progress'
 import { DaySlots } from '../components/DaySlots'
+import { GrowthPanel } from '../components/GrowthPanel'
 import type { DayStatus } from '../domain/adherence'
 import type { PocketTone } from '../components/Pocket'
 import type { Store } from '../store/useAppData'
@@ -31,6 +33,7 @@ export function HistoryScreen({ store }: { store: Store }) {
 
   const rate = adherenceRate(data, addDays(today, -RATE_WINDOW_DAYS), today, today)
   const currentMonth = toMonthKey(today)
+  const progress = useMemo(() => computeProgress(data, today), [data, today])
 
   return (
     <>
@@ -38,6 +41,8 @@ export function HistoryScreen({ store }: { store: Store }) {
         <p className="screen-eyebrow">HISTORY</p>
         <h1 className="screen-title">記録</h1>
       </header>
+
+      {data.medications.length > 0 && <GrowthPanel progress={progress} />}
 
       <div className="rate">
         <span className="rate__value">{rate.rate === null ? '—' : `${Math.round(rate.rate * 100)}%`}</span>

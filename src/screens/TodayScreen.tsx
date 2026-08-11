@@ -1,6 +1,10 @@
+import { useMemo } from 'react'
 import { doseStatesOn, summarizeDay } from '../domain/adherence'
 import { formatDayLabel } from '../domain/formatting'
+import { mascotSpeech } from '../domain/mascot'
+import { computeProgress } from '../domain/progress'
 import { DaySlots } from '../components/DaySlots'
+import { ProgressHeader } from '../components/ProgressHeader'
 import type { Store } from '../store/useAppData'
 
 type Props = {
@@ -12,6 +16,10 @@ export function TodayScreen({ store, onGoToMedications }: Props) {
   const { data, today } = store
   const summary = summarizeDay(doseStatesOn(data, today, today))
   const remaining = summary.pending
+
+  // 服薬開始日から今日までを走査するため、記録が変わったときだけ計算し直す
+  const progress = useMemo(() => computeProgress(data, today), [data, today])
+  const speech = mascotSpeech({ summary, progress, date: today })
 
   return (
     <>
@@ -27,6 +35,8 @@ export function TodayScreen({ store, onGoToMedications }: Props) {
           </h1>
         )}
       </header>
+
+      {data.medications.length > 0 && <ProgressHeader progress={progress} speech={speech} />}
 
       {data.medications.length === 0 ? (
         <div className="empty">

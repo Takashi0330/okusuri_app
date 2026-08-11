@@ -1,40 +1,60 @@
 /*
   飲み忘れチェック — スタイル
 
-  題材は PTP シート（錠剤の押し出しシート）。
-  未服用は「膨らんだ未開封のポケット」、服用済みは「押して凹んだポケット」として描く。
-  履歴カレンダーも 1日=1ポケット で同じモチーフを使い、
-  毎日手で扱っている物と画面の見え方を一致させる。
+  題材は PTP シート（錠剤の押し出しシート）と、そこから生まれたカプセルの相棒。
+  未服用は膨らんだ未開封のポケット、服用済みは押して凹んだポケットとして描く。
+  履歴カレンダーも 1日=1ポケット で同じモチーフを使う。
 
-  配色は和の伝統色から。藍鉄(ink) / 山吹(amber=まだ) / 青磁(celadon=済) / 蘇芳(suou=飲み忘れ)。
+  配色はカプセルトイ。うすいすみれ白の地に、
+  アプリコット(まだ) / ミント(済) / 桃(飲み忘れ) / そら(ランク)。
+  飲み忘れに赤を使わないのは、責める画面にしないため。
+
+  各色は「塗り用の淡い値」と「文字用の濃い値」を別トークンに分けて、
+  かわいさとコントラストを両立させている。
+
   書体は端末内蔵のみ（オフラインで動くため外部フォントは読み込まない）。
-  数字・時刻・日付だけ等幅にして、記録の道具らしさを出す。
+  数字・時刻・日付だけ等幅にして、記録の道具らしさを残す。
 */
 
 :root {
-  --ink: #232b3d;
-  --ink-2: #59637a;
-  --ink-3: #8c95a8;
-  --paper: #eaeef5;
+  --ink: #4e4658;
+  --ink-2: #7d7489;
+  --ink-3: #8f86a0;
+  --paper: #f6f3fb;
   --surface: #ffffff;
-  --surface-sunk: #f3f6fa;
-  --line: #dde3ed;
+  --surface-sunk: #f2eefa;
+  --line: #e7e1f0;
 
-  --amber: #b4780c;
-  --amber-edge: #d9a03c;
-  --amber-soft: #fdf1da;
+  /* まだ飲んでいない */
+  --wait: #a5670f;
+  --wait-edge: #eda94f;
+  --wait-soft: #fdf0dc;
 
-  --celadon: #43796f;
-  --celadon-soft: #e2eeeb;
+  /* 飲んだ */
+  --done: #2c8a72;
+  --done-edge: #58c0a4;
+  --done-soft: #e0f4ee;
 
-  --suou: #8d3f4b;
-  --suou-soft: #f7e8ea;
+  /* 飲み忘れ */
+  --miss: #bd5a74;
+  --miss-edge: #e392a6;
+  --miss-soft: #fbe9ee;
+
+  /* ランク */
+  --sky: #3d7fb6;
+  --sky-edge: #7fb6e2;
+  --sky-soft: #e6f1fa;
+
+  /* おまもり。実物のお守り袋にならって紅色にする */
+  --charm: #d4577a;
+  --charm-empty: #d8d0e4;
 
   /* 未開封ポケットの膨らみを出すハイライト。暗い画面では強すぎるので弱める。 */
   --pocket-gloss: rgba(255, 255, 255, 0.95);
 
-  --shadow-card: 0 1px 2px rgba(35, 43, 61, 0.05), 0 6px 16px -8px rgba(35, 43, 61, 0.16);
-  --radius-card: 16px;
+  --shadow-card: 0 1px 2px rgba(78, 70, 88, 0.05), 0 8px 20px -10px rgba(78, 70, 88, 0.22);
+  --radius-card: 22px;
+  --radius-control: 15px;
   /* まん丸にすると単なる点になってしまう。角のあるカプセル状にして錠剤シートらしさを残す。 */
   --radius-pocket: 9px / 12px;
 
@@ -47,27 +67,35 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --ink: #e5eaf3;
-    --ink-2: #99a3b7;
-    --ink-3: #6d7688;
-    --paper: #12161d;
-    --surface: #1b212b;
-    --surface-sunk: #161b24;
-    --line: #2a3140;
+    --ink: #ece7f5;
+    --ink-2: #a89fb9;
+    --ink-3: #918799;
+    --paper: #1a1622;
+    --surface: #241f30;
+    --surface-sunk: #1f1a2a;
+    --line: #362f45;
 
-    --amber: #e0a344;
-    --amber-edge: #b8802c;
-    --amber-soft: #3a2c13;
+    --wait: #f0b25f;
+    --wait-edge: #c98c2f;
+    --wait-soft: #3a2c14;
 
-    --celadon: #79b3a8;
-    --celadon-soft: #1a2f2c;
+    --done: #62c7aa;
+    --done-edge: #3f9581;
+    --done-soft: #17302b;
 
-    --suou: #c8737f;
-    --suou-soft: #331e21;
+    --miss: #e2909f;
+    --miss-edge: #b06578;
+    --miss-soft: #331e24;
+
+    --sky: #7db9e8;
+    --sky-edge: #4d86bb;
+    --sky-soft: #17253a;
+
+    --charm: #ef8ba7;
+    --charm-empty: #453c55;
 
     --pocket-gloss: rgba(255, 255, 255, 0.13);
-
-    --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.4), 0 6px 16px -8px rgba(0, 0, 0, 0.6);
+    --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 20px -10px rgba(0, 0, 0, 0.7);
   }
 }
 
@@ -108,9 +136,9 @@ button {
 }
 
 :focus-visible {
-  outline: 2.5px solid var(--amber);
+  outline: 2.5px solid var(--sky);
   outline-offset: 2px;
-  border-radius: 6px;
+  border-radius: 8px;
 }
 
 /* ---------- 骨格 ---------- */
@@ -137,7 +165,7 @@ button {
 /* ---------- 画面見出し ---------- */
 
 .screen-head {
-  margin: 4px 2px 20px;
+  margin: 4px 2px 16px;
 }
 
 .screen-eyebrow {
@@ -162,15 +190,190 @@ button {
   font-size: 40px;
   font-weight: 700;
   letter-spacing: -0.03em;
-  color: var(--amber);
+  color: var(--wait);
   margin-inline: 2px;
 }
 
 .screen-title--done {
-  color: var(--celadon);
+  color: var(--done);
 }
 
-/* ---------- ポケット（この画面の主役） ---------- */
+/* ---------- 相棒 ---------- */
+
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes hop {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  28% {
+    transform: translateY(-11px) scale(1.05);
+  }
+  55% {
+    transform: translateY(0) scale(0.97);
+  }
+  75% {
+    transform: translateY(-4px) scale(1);
+  }
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.mascot {
+  display: block;
+  flex: none;
+  overflow: visible;
+}
+
+.mascot--waiting,
+.mascot--cheer,
+.mascot--gentle {
+  animation: bob 3.2s ease-in-out infinite;
+}
+
+.mascot--celebrate {
+  animation: hop 1.2s cubic-bezier(0.3, 0.9, 0.4, 1) infinite;
+}
+
+.mascot__sparkles {
+  animation: twinkle 1.7s ease-in-out infinite;
+}
+
+/* ---------- 今日画面の上部 ---------- */
+
+.progress-header {
+  background: var(--surface);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  padding: 12px 16px 16px;
+  margin-bottom: 14px;
+}
+
+.progress-header__top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.speech {
+  position: relative;
+  flex: 1;
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 18px;
+  background: var(--surface-sunk);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.speech::before {
+  content: '';
+  position: absolute;
+  left: -7px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: 7px solid transparent;
+  border-left: 0;
+  border-right-color: var(--surface-sunk);
+}
+
+.rank-bar {
+  margin-top: 14px;
+}
+
+.rank-bar__labels {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.rank-bar__name {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--sky);
+}
+
+.rank-bar__next {
+  font-family: var(--font-data);
+  font-size: 11px;
+  color: var(--ink-3);
+}
+
+.rank-bar__track {
+  height: 10px;
+  border-radius: 999px;
+  background: var(--line);
+  overflow: hidden;
+}
+
+.rank-bar__fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--sky-edge), var(--sky));
+  transition: width 700ms cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.stat-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.stat {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  padding: 9px 4px;
+  border-radius: var(--radius-control);
+  background: var(--surface-sunk);
+}
+
+.stat__value {
+  font-family: var(--font-data);
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.stat__label {
+  font-size: 11px;
+  color: var(--ink-3);
+}
+
+.charms {
+  font-size: 17px;
+  line-height: 1.12;
+  letter-spacing: 2px;
+  color: var(--charm);
+}
+
+.charms__spent {
+  color: var(--charm-empty);
+}
+
+/* ---------- ポケット ---------- */
 
 .pocket {
   flex: none;
@@ -194,30 +397,30 @@ button {
 
 /* 未開封：膨らんでいる */
 .pocket--pending {
-  border-color: var(--amber-edge);
+  border-color: var(--wait-edge);
   background:
     radial-gradient(125% 95% at 32% 18%, var(--pocket-gloss), rgba(255, 255, 255, 0) 55%),
-    var(--amber-soft);
+    var(--wait-soft);
   box-shadow:
-    0 2px 4px rgba(35, 43, 61, 0.12),
-    inset 0 -2px 3px rgba(35, 43, 61, 0.06);
-  color: var(--amber);
+    0 2px 4px rgba(78, 70, 88, 0.13),
+    inset 0 -2px 3px rgba(78, 70, 88, 0.06);
+  color: var(--wait);
 }
 
 /* 押し出し済み：凹んでいる */
 .pocket--taken {
   border-color: transparent;
-  background: var(--celadon-soft);
-  box-shadow: inset 0 2px 5px rgba(35, 43, 61, 0.16);
-  color: var(--celadon);
+  background: var(--done-soft);
+  box-shadow: inset 0 2px 5px rgba(78, 70, 88, 0.16);
+  color: var(--done);
 }
 
 /* 飲み忘れ：破れて空のまま */
 .pocket--missed {
   border-style: dashed;
-  border-color: var(--suou);
-  background: var(--suou-soft);
-  color: var(--suou);
+  border-color: var(--miss-edge);
+  background: var(--miss-soft);
+  color: var(--miss);
 }
 
 .pocket--none {
@@ -278,7 +481,7 @@ button {
 }
 
 .slot-card--done .slot-card__tally {
-  color: var(--celadon);
+  color: var(--done);
 }
 
 /* ---------- 服用1件の行 ---------- */
@@ -324,14 +527,14 @@ button {
   letter-spacing: 0.02em;
 }
 
-/* ---------- 主要ボタン ---------- */
+/* ---------- ボタン ---------- */
 
 .slot-action {
   display: block;
   width: 100%;
   min-height: 50px;
   margin: 8px 0 10px;
-  border-radius: 12px;
+  border-radius: var(--radius-control);
   background: var(--ink);
   color: var(--surface);
   font-size: 16px;
@@ -351,7 +554,7 @@ button {
   gap: 6px;
   min-height: 46px;
   padding: 0 18px;
-  border-radius: 11px;
+  border-radius: var(--radius-control);
   background: var(--ink);
   color: var(--surface);
   font-size: 15px;
@@ -366,8 +569,8 @@ button {
 
 .button--danger {
   background: transparent;
-  color: var(--suou);
-  border: 1.5px solid var(--suou);
+  color: var(--miss);
+  border: 1.5px solid var(--miss-edge);
 }
 
 .button--wide {
@@ -448,13 +651,105 @@ button {
   height: 17px;
   padding: 0 4px;
   border-radius: 9px;
-  background: var(--amber);
+  background: var(--wait);
   color: #fff;
   font-family: var(--font-data);
   font-size: 10px;
   font-weight: 700;
   line-height: 17px;
   text-align: center;
+}
+
+/* ---------- そだち（履歴画面） ---------- */
+
+.growth {
+  background: var(--surface);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+.growth__top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.growth__headline {
+  flex: 1;
+  min-width: 0;
+}
+
+.growth__rank {
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin: 0 0 2px;
+}
+
+.growth__caption {
+  font-size: 13px;
+  color: var(--ink-2);
+  margin: 0;
+}
+
+.rank-list {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+}
+
+.rank-list__item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 0;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+}
+
+.rank-list__item:first-child {
+  border-top: none;
+}
+
+.rank-list__badge {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--surface-sunk);
+  color: var(--ink-3);
+  font-family: var(--font-data);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.rank-list__item--reached .rank-list__badge {
+  background: var(--sky-soft);
+  color: var(--sky);
+}
+
+.rank-list__item--current .rank-list__badge {
+  background: var(--sky);
+  color: #fff;
+}
+
+.rank-list__name {
+  flex: 1;
+  font-weight: 600;
+}
+
+.rank-list__item--locked .rank-list__name {
+  color: var(--ink-3);
+}
+
+.rank-list__req {
+  font-family: var(--font-data);
+  font-size: 12px;
+  color: var(--ink-3);
 }
 
 /* ---------- 履歴 ---------- */
@@ -479,7 +774,7 @@ button {
   place-items: center;
   width: 40px;
   height: 40px;
-  border-radius: 10px;
+  border-radius: 13px;
   border: 1.5px solid var(--line);
   background: var(--surface);
   font-size: 15px;
@@ -560,7 +855,7 @@ button {
 }
 
 .pocket--selected {
-  outline: 2.5px solid var(--amber);
+  outline: 2.5px solid var(--sky);
   outline-offset: 2px;
 }
 
@@ -589,19 +884,19 @@ button {
 
 .legend__swatch--complete {
   border-color: transparent;
-  background: var(--celadon-soft);
-  box-shadow: inset 0 1px 3px rgba(35, 43, 61, 0.16);
+  background: var(--done-soft);
+  box-shadow: inset 0 1px 3px rgba(78, 70, 88, 0.16);
 }
 
 .legend__swatch--partial {
-  border-color: var(--amber-edge);
-  background: var(--amber-soft);
+  border-color: var(--wait-edge);
+  background: var(--wait-soft);
 }
 
 .legend__swatch--missed {
   border-style: dashed;
-  border-color: var(--suou);
-  background: var(--suou-soft);
+  border-color: var(--miss-edge);
+  background: var(--miss-soft);
 }
 
 .day-detail {
@@ -709,7 +1004,7 @@ button {
   width: 100%;
   min-height: 48px;
   padding: 0 12px;
-  border-radius: 11px;
+  border-radius: var(--radius-control);
   border: 1.5px solid var(--line);
   background: var(--surface);
   font-size: 16px; /* iOS で入力時にズームさせないため 16px 未満にしない */
@@ -720,7 +1015,7 @@ button {
   width: 100%;
   min-height: 78px;
   padding: 10px 12px;
-  border-radius: 11px;
+  border-radius: var(--radius-control);
   border: 1.5px solid var(--line);
   background: var(--surface);
   font-size: 16px;
@@ -735,7 +1030,7 @@ button {
 
 .slot-toggle {
   min-height: 54px;
-  border-radius: 11px;
+  border-radius: var(--radius-control);
   border: 1.5px solid var(--line);
   background: var(--surface);
   font-size: 14px;
@@ -815,7 +1110,7 @@ button {
   place-items: center;
   width: 38px;
   height: 38px;
-  border-radius: 9px;
+  border-radius: 12px;
   border: 1.5px solid var(--line);
   background: var(--surface);
 }
@@ -827,19 +1122,19 @@ button {
 .notice {
   margin-top: 12px;
   padding: 11px 13px;
-  border-radius: 11px;
+  border-radius: var(--radius-control);
   font-size: 13px;
   line-height: 1.5;
 }
 
 .notice--ok {
-  background: var(--celadon-soft);
-  color: var(--celadon);
+  background: var(--done-soft);
+  color: var(--done);
 }
 
 .notice--error {
-  background: var(--suou-soft);
-  color: var(--suou);
+  background: var(--miss-soft);
+  color: var(--miss);
 }
 
 .prose {
